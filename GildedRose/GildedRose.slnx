@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GildedRoseKata.Core/GildedRoseKata.Core.csproj" />
+  <Project Path="GildedRoseKata.Tests/GildedRoseKata.Tests.csproj" />
+  <Project Path="GildedRoseKata.WinForms/GildedRoseKata.WinForms.csproj" />
+</Solution>
