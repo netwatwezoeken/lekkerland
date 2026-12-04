@@ -6,3 +6,4 @@
 *.db-wal
 .idea
 .vs
+node_modules

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html"
+	  xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+
+		<title>reveal.js</title>
+
+		<link rel="stylesheet" href="dist/reset.css" />
+		<link rel="stylesheet" href="dist/reveal.css" />
+		<link rel="stylesheet" href="dist/theme/nwwz.css" />
+
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="dist/plugin/highlight/nwwz.css" />
+		<link rel="stylesheet" href="assets/asciinema-player/asciinema-player.css" />
+		<style>
+			#gilded-rose-player {
+				width: 100%;
+				height: 600px;
+				text-align: left;
+			}
+
+			.gilded-rose-fullscreen .reveal:not(.overview) .slides {
+				inset: 0 !important;
+				width: 100% !important;
+				height: 100% !important;
+				transform: none !important;
+				zoom: 1 !important;
+			}
+
+			.gilded-rose-fullscreen .reveal:not(.overview) .slides > section.present,
+			.gilded-rose-fullscreen .reveal:not(.overview) #gilded-rose-demo {
+				top: 0 !important;
+				height: 100%;
+				padding: 0;
+			}
+
+			.gilded-rose-fullscreen .reveal:not(.overview) #gilded-rose-player {
+				height: 100%;
+			}
+
+			.reveal .fragment.permit-dim {
+				stroke: #bbbbbb;
+				transition: stroke 0.6s ease;
+			}
+
+			.reveal .fragment.permit-dim.visible {
+				stroke: #333333;
+			}
+
+			.reveal .discount-comparison {
+				display: grid;
+				grid-template-rows: 1fr 1fr;
+				gap: 0.7em;
+			}
+
+			.reveal .discount-comparison-original {
+				transform: translateY(calc(50% + 0.35em));
+				transition: transform 0.6s ease;
+			}
+
+			.reveal .discount-comparison:has(.fragment.visible) .discount-comparison-original {
+				transform: translateY(0);
+			}
+
+			.reveal .discount-comparison .fragment {
+				transition-duration: 0.6s;
+			}
+
+			.reveal:not(.overview) .slides > .research-slide {
+				top: 5px !important;
+				padding-top: 0;
+			}
+
+			.reveal .author-avatar {
+				position: absolute;
+				top: 48px;
+				right: -60px;
+				width: 144px;
+				height: 144px;
+				max-width: none;
+				max-height: none;
+				margin: 0;
+				border: 3px solid var(--nwwz-green-light);
+				border-radius: 50%;
+				object-fit: cover;
+			}
+
+			.reveal .research-slide ul {
+				display: none;
+				font-size: 0.8em;
+			}
+
+			.reveal .research-slide:has(li.fragment.visible) img {
+				max-height: 340px;
+			}
+
+			.reveal .research-slide:has(li.fragment.visible) ul {
+				display: inline-block;
+			}
+
+			.reveal .install-slide h1 {
+				width: max-content;
+				white-space: nowrap;
+				position: relative;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+
+			.reveal:not(.overview) .slides .guides-slide {
+				top: 0 !important;
+				padding-top: 0;
+			}
+
+			.reveal .guides-slide h1 {
+				font-size: 1.9em;
+				margin-bottom: 12px;
+			}
+
+			.reveal .guides-slide pre {
+				width: 130%;
+				margin: 0 0 0 -15%;
+				font-size: 18px;
+				line-height: 1.3;
+			}
+
+			.reveal .guides-slide pre code {
+				max-height: none;
+				padding: 16px;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				color: var(--r-main-color);
+			}
+
+			.reveal .terminal {
+				margin: 32px auto 0;
+				border: 1px solid #555555;
+				border-radius: 12px;
+				background: #161616;
+				box-shadow: 0 16px 40px #00000055;
+				text-align: left;
+				overflow: hidden;
+			}
+
+			.reveal .terminal-bar {
+				padding: 12px 18px;
+				background: #303030;
+				color: #bbbbbb;
+				font: 16px monospace;
+			}
+
+			.reveal .terminal-controls {
+				display: inline-flex;
+				gap: 6px;
+				margin-right: 20px;
+			}
+
+			.reveal .terminal-controls span:nth-child(1) {
+				color: #ff5f57;
+			}
+
+			.reveal .terminal-controls span:nth-child(2) {
+				color: #febc2e;
+			}
+
+			.reveal .terminal-controls span:nth-child(3) {
+				color: #28c840;
+			}
+
+			.reveal .terminal pre {
+				width: auto;
+				margin: 0;
+				padding: 28px;
+				box-shadow: none;
+				color: #eeeeee;
+				font: 18px/1.7 monospace;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			.reveal .terminal-prompt {
+				color: #4dba85;
+			}
+
+			.reveal .terminal.terminal-diagnostics {
+				box-sizing: border-box;
+				width: 130%;
+				margin-left: -15%;
+			}
+
+			.reveal .terminal-diagnostics pre {
+				max-height: 450px;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				font-size: 16px;
+			}
+
+			.reveal pre.architecture-diagram {
+				width: 100%;
+				margin: 20px auto 0;
+				box-shadow: none;
+			}
+
+			.reveal .architecture-diagram svg {
+				display: block;
+				width: 100%;
+				height: 420px;
+				max-width: 100% !important;
+			}
+			
+			.reveal .architecture-layers {
+				display: block;
+				width: 100%;
+				height: 420px;
+				margin: 20px auto 0;
+			}
+
+			.reveal .architecture-dependencies {
+				display: block;
+				width: 100%;
+				height: 420px;
+				margin: 20px auto 0;
+			}
+
+			.reveal .architecture-morph {
+				display: block;
+				width: 100%;
+				height: 420px;
+				margin: 20px auto 0;
+			}
+
+			.reveal .architecture-morph-trigger {
+				position: absolute;
+				width: 0;
+				height: 0;
+				overflow: hidden;
+			}
+
+			.reveal .workflow-cycle,
+			.reveal .hook-flow {
+				display: block;
+				width: 100%;
+				height: 500px;
+				margin: 12px auto 0;
+			}
+
+			.reveal .workflow-cycle .workflow-box {
+				fill: #2a2a2a;
+				stroke: #4dba85;
+				stroke-width: 2;
+			}
+
+			.reveal .workflow-cycle .workflow-arrow {
+				fill: none;
+				stroke: #d8a0df;
+				stroke-width: 3;
+				stroke-linecap: round;
+				marker-end: url(#workflow-arrowhead);
+			}
+
+			.reveal .workflow-cycle text {
+				font-family: inherit;
+				font-size: 24px;
+				text-anchor: middle;
+				fill: #bbbbbb;
+			}
+
+			.reveal .workflow-cycle .workflow-label {
+				font-size: 20px;
+				fill: var(--nwwz-green-light);
+			}
+
+			.reveal .hook-flow .flow-box {
+				fill: #2a2a2a;
+				stroke-width: 2;
+			}
+
+			.reveal .hook-flow .flow-arrow {
+				fill: none;
+				stroke: var(--nwwz-purple);
+				stroke-width: 3;
+				stroke-linecap: round;
+				stroke-linejoin: round;
+				marker-end: url(#hook-flow-arrowhead);
+			}
+
+			.reveal .hook-flow .flow-command {
+				font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+				font-size: 21px;
+			}
+
+			.reveal .hook-flow .flow-detail {
+				font-size: 18px;
+				fill: #bbbbbb;
+			}
+
+			.reveal .procedural-slide > div {
+				max-height: min(480px, 60vh);
+			}
+
+			.reveal .procedural-slide svg {
+				display: block;
+				width: auto;
+				max-width: 100%;
+				max-height: min(480px, 60vh);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.reveal .fragment.permit-dim,
+				.reveal .research-slide img {
+					transition: none;
+				}
+			}
+		</style>
+		<script defer src="https://stats.netwatwezoeken.nl/script.js" data-website-id="92f320bf-d574-4863-877e-c9ae36c21fc8"></script>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section>
+					<h1 style="font-size: 2.2em;">OOP / SOLID</h1>
+					<h2>Workshop C#</h2>
+					<br>
+					<span>Jos Hendriks { <span style="color: var(--nwwz-purple)">.NET wat we zoeken</span> }</span>
+					<aside class="notes">
+						<ul>
+							<li>Cmd+F1 to switch screens</li>
+							<li>F: fullscreen</li>
+							<li>S: speaker notes</li>
+						</ul>
+					</aside>
+				</section>
+
+				<section>
+					<h1>About me</h1>
+					<img class="author-avatar" src="assets/jos-hendriks-profile.png" alt="Jos Hendriks" />
+					<br /><h4 class="nwwz-green-dark">Jos Hendriks</h4>
+					<h4>dad | husband | cyclist | metalhead</h4>
+					<h4 class="nwwz-green-dark">Independent tech lead, trainer, technical coach, software architect</h4>
+					<h4>25 years in software in many different industries</h4>
+
+					<br /><span>✉️ jos@netwatwezoeken.nl</span>
+					<br /><span>📃 netwatwezoeken.nl</span>
+				</section>
+
+				<section>
+					<h1>Agenda</h1>
+					<br />
+					<ul>
+						<li>Theory: Procedural versus OOP</li>
+						<li>Short exercise</li>
+						<li>Theory: SOLID</li>
+						<li>Gilded Rose</li>
+					</ul>
+				</section>
+
+				<section>
+					<h1>Rules / agreements</h1>
+					<br />
+					<p> <span class="nwwz-green-dark">Phones and laptops</span> only during exercises</p>
+					<p> <span class="nwwz-green-dark">Question?</span> Just ask!</p>
+					<p>There will be breaks, but <span class="nwwz-green-dark">no need to ask for permission</span> for anything</p>
+					<p>Too slow, or too fast? Let me know to <span class="nwwz-green-dark">the right pace</span></p>
+				</section>
+
+<!--				<section class="procedural-slide">
+					<h1>Procedural</h1>
+					<div style="display: flex; justify-content: center;">
+	<pre class="mermaid">
+%%{init: {'theme': 'base','themeVariables': {'background': '#181818',   'mainBkg': '#181818','primaryColor': '#2a2a2a',    'primaryTextColor': '#bbbbbb','primaryBorderColor': '#b8d7a3','secondaryColor': '#222222','secondaryTextColor': '#bbbbbb','secondaryBorderColor': '#b8d7a3','tertiaryColor': '#303030',
+'tertiaryTextColor': '#bbbbbb','tertiaryBorderColor': '#4dba85',       'lineColor': '#d8a0df','textColor': '#bbbbbb','titleColor': '#b8d7a3','nodeBorder': '#b8d7a3','clusterBkg': '#202020','clusterBorder': '#4dba85','edgeLabelBackground': '#181818','signalColor': '#d8a0df','signalTextColor': '#bbbbbb'}}}%%
+		flowchart
+    Main
+
+    Main &ndash;&gt; Function1
+    Main &ndash;&gt; Function2
+    Main &ndash;&gt; Function3
+	Function1 &ndash;&gt; Function4
+	Function2 &ndash;&gt; Function4
+	Function2 &ndash;&gt; Function5
+	Function2 &ndash;&gt; Function7
+	Function3 &ndash;&gt; Function5
+	Function4 &ndash;&gt; Function6
+	Function4 &ndash;&gt; Function7
+	Function5 &ndash;&gt; Function7
+	Function5 &ndash;&gt; Function8
+	</pre>
+					</div>
+				</section>-->
+
+				<section>
+					<h1>Procedural</h1>
+					<br/>
+					<svg viewBox="0 0 1047 792" role="img" aria-label="Form with eleven question lines, the first six darkened" style="display: block; height: min(380px, 48vh); margin: 0 auto;">
+						<defs>
+							<g id="function" font-family="Arial, Helvetica, sans-serif" font-style="italic" text-anchor="middle">
+								<circle cx="0" cy="0" fill="#181818" r="48" stroke="#b8d7a3" stroke-width="4"/>
+								<text x="0" y="18" font-size="48">f()</text>
+							</g>
+							<g id="data" font-family="Arial, Helvetica, sans-serif" font-style="italic" text-anchor="middle">
+								<circle cx="0" cy="0" fill="#181818" r="48" stroke="#b8d7a3" stroke-width="4"/>
+								<text x="0" y="18" font-size="48">x</text>
+							</g>
+						</defs>
+
+						<g fill="none" stroke="var(--nwwz-purple)" stroke-width="2" stroke-linecap="round">
+							<line x1="184" y1="218" x2="384" y2="418" />
+							<line x1="284" y1="718" x2="384" y2="418" />
+							<line x1="684" y1="250" x2="284" y2="718" />
+							<line x1="684" y1="250" x2="184" y2="218" />
+							<line x1="884" y1="118" x2="684" y2="250" />
+							<line x1="684" y1="734" x2="684" y2="250" />
+							<line x1="70" y1="465" x2="384" y2="418" />
+							<line x1="70" y1="465" x2="184" y2="218" />
+							<line x1="684" y1="734" x2="384" y2="418" />
+							<line x1="402" y1="70" x2="184" y2="218" />
+						</g>
+						<g font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="bold" text-anchor="middle">
+							<circle cx="402" cy="70" r="64" fill="#181818" stroke="#b8d7a3" stroke-width="4"/>
+							<text x="402" y="78" fill="#bbbbbb"  font-size="44">main</text>
+						</g>
+						<use xlink:href="#function" x="184" y="218" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="384" y="418" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="284" y="718" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="684" y="250" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="884" y="118" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="70" y="465" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="684" y="734" fill="#bbbbbb"/>
+					</svg>
+				</section>
+
+				<section>
+					<h1>Objects</h1>
+					<br/>
+					<svg viewBox="0 0 1047 792" role="img" aria-label="Form with eleven question lines, the first six darkened" style="display: block; height: min(380px, 48vh); margin: 0 auto;">
+						<defs>
+							<!-- A marker to be used as an arrowhead -->
+							<marker
+									id="arrow"
+									viewBox="0 0 10 10"
+									refX="5"
+									refY="5"
+									markerWidth="6"
+									markerHeight="6"
+									stroke="var(--nwwz-blue)"
+									fill="var(--nwwz-blue)"
+									orient="auto-start-reverse">
+								<path d="M 0 0 L 10 5 L 0 10 z" />
+							</marker>
+						</defs>
+						<g class="fragment" data-fragment-index="0" >
+							<rect x="600" y="10" width="200" height="70" fill="#181818" stroke="var(--nwwz-green-dark)" stroke-width="4" rx="0"/>
+							<text x="620" y="55" fill="#bbbbbb" font-size="44">property</text>
+
+							<rect x="600" y="260" width="200" height="70" fill="#181818" stroke="var(--nwwz-green-dark)" stroke-width="4" rx="0"/>
+							<text x="620" y="305" fill="#bbbbbb" font-size="44">method</text>
+						</g>
+						<use xlink:href="#function" x="84" y="100" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="84" y="350" fill="#bbbbbb"/>
+						<use xlink:href="#function" x="84" y="600" fill="#bbbbbb"/>
+						<use xlink:href="#data" x="284" y="100" fill="#bbbbbb"/>
+						<use xlink:href="#data" x="284" y="350" fill="#bbbbbb"/>
+						<use xlink:href="#data" x="284" y="600" fill="#bbbbbb"/>
+
+						<rect x="10" y="30" width="350" height="140" fill="none" stroke="var(--nwwz-purple)" stroke-width="4" rx="15"/>
+						<rect x="10" y="280" width="350" height="140" fill="none" stroke="var(--nwwz-purple)" stroke-width="4" rx="15"/>
+						<rect x="10" y="530" width="350" height="140" fill="none" stroke="var(--nwwz-purple)" stroke-width="4" rx="15"/>
+
+						<g class="fragment" data-fragment-index="0" >
+							<line x1="330" y1="80" x2="585" y2="45" fill="none" stroke="var(--nwwz-blue)" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+							<line x1="116" y1="140" x2="585" y2="295" fill="none" stroke="var(--nwwz-blue)" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+						</g>
+					</svg>
+
+					<h3 class="fragment">Encapsulation</h3>
+				</section>
+
+				<section>
+					<h3>In C#</h3>
+										<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+class Car()
+{
+    public string Brand;
+    public string Model;
+    public string Price;
+    public int ManufacturingYear;
+
+    public int CalculateInsuranceFee()
+    {
+        int fee = ...logic...;
+        return fee;
+    }
+}
+					</code></pre>
+
+					<pre class="fragment" data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+var myFirstCar = new Car()
+{
+    Brand = "Peugeot",
+    Model = "205",
+    ManufacturingYear = 1990
+};
+
+myFirstCar.CalculateInsuranceFee();
+
+					</code></pre>
+				</section>
+
+				<section>
+					<h2>Encapsulation</h2>
+
+					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+myFirstCar.CalculateInsuranceFee();
+					</code></pre>
+				</section>
+
+				<section>
+					<section class="procedural-slide">
+					<h2>Inheritance</h2>
+
+					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+class Vehicle(string brand, string model)
+{
+    public void Ride()
+    {
+        Console.WriteLine($"we ride the {model}");
+    }
+}
+
+class Car(string brand, string model) : Vehicle(brand, model) { }
+
+class Bicycle(string brand, string model) : Vehicle(brand, model) { }
+
+class Program
+{
+    static void Main()
+    {
+        var bike = new Bicycle("Specialized", "Diverge");
+        bike.Ride(); // Calls the Vehicle implementation
+    }
+}
+					</code></pre>
+					</section>
+
+					<section class="procedural-slide">
+						<h1>Inheritance</h1>
+						<div style="display: flex; justify-content: center;">
+	<pre class="mermaid">
+%%{init: {'theme': 'base','themeVariables': {'background': '#181818',   'mainBkg': '#181818','primaryColor': '#2a2a2a',    'primaryTextColor': '#bbbbbb','primaryBorderColor': '#b8d7a3','secondaryColor': '#222222','secondaryTextColor': '#bbbbbb','secondaryBorderColor': '#b8d7a3','tertiaryColor': '#303030',
+'tertiaryTextColor': '#bbbbbb','tertiaryBorderColor': '#4dba85',       'lineColor': '#d8a0df','textColor': '#bbbbbb','titleColor': '#b8d7a3','nodeBorder': '#b8d7a3','clusterBkg': '#202020','clusterBorder': '#4dba85','edgeLabelBackground': '#181818','signalColor': '#d8a0df','signalTextColor': '#bbbbbb'}}}%%
+classDiagram
+    class Vehicle {
+        +string Brand
+        +string Model
+        +Ride() void
+    }
+    class Car {   }
+    class Bicycle {   }
+
+    Vehicle <|-- Car
+    Vehicle <|-- Bicycle
+
+	</pre>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+					<h2>Polymorphism</h2>
+
+					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+class Vehicle(string brand, string model)
+{
+    public void Alert()
+    {
+        Console.WriteLine("....");
+    }
+}
+
+class Bicycle(string brand, string model) : Vehicle(brand, model)
+{
+    public void Alert()
+    {
+        Console.WriteLine("tuut tuut");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Vehicle vehicle = new Bicycle("Specialized", "Diverge");
+        vehicle.Alert(); // Calls the Bicycle implementation
+    }
+}
+					</code></pre>
+					</section>
+				<section class="procedural-slide">
+					<h2>Polymorphism</h2>
+					<div style="display: flex; justify-content: center;">
+	<pre class="mermaid">
+%%{init: {'theme': 'base','themeVariables': {'background': '#181818',   'mainBkg': '#181818','primaryColor': '#2a2a2a',    'primaryTextColor': '#bbbbbb','primaryBorderColor': '#b8d7a3','secondaryColor': '#222222','secondaryTextColor': '#bbbbbb','secondaryBorderColor': '#b8d7a3','tertiaryColor': '#303030',
+'tertiaryTextColor': '#bbbbbb','tertiaryBorderColor': '#4dba85',       'lineColor': '#d8a0df','textColor': '#bbbbbb','titleColor': '#b8d7a3','nodeBorder': '#b8d7a3','clusterBkg': '#202020','clusterBorder': '#4dba85','edgeLabelBackground': '#181818','signalColor': '#d8a0df','signalTextColor': '#bbbbbb'}}}%%
+classDiagram
+    class Vehicle {
+        +string Brand
+        +string Model
+        +Alert() void
+    }
+    class Bicycle {
+		        +Alert() void
+		}
+		    class Car {
+		        +Alert() void
+		}
+    Vehicle <|-- Bicycle
+    Vehicle <|-- Car
+
+	</pre>
+					</div>
+				</section>
+				</section>
+
+				<section>
+					<section>
+					<h2>Abstraction I</h2>
+
+					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+abstract Vehicle(string brand, string model)
+{
+    public void Alert()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+class Bicycle(string brand, string model) : Vehicle(brand, model)
+{
+    public void Alert()
+    {
+        Console.WriteLine("tuut tuut");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Vehicle vehicle = new Bicycle("Specialized", "Diverge");
+        vehicle.Alert(); // Calls the Bicycle implementation
+    }
+}
+					</code></pre>
+						</section>
+					<section class="procedural-slide">
+						<h2>Abstraction I</h2>
+						<div style="display: flex; justify-content: center;">
+	<pre class="mermaid">
+%%{init: {'theme': 'base','themeVariables': {'background': '#181818',   'mainBkg': '#181818','primaryColor': '#2a2a2a',    'primaryTextColor': '#bbbbbb','primaryBorderColor': '#b8d7a3','secondaryColor': '#222222','secondaryTextColor': '#bbbbbb','secondaryBorderColor': '#b8d7a3','tertiaryColor': '#303030',
+'tertiaryTextColor': '#bbbbbb','tertiaryBorderColor': '#4dba85',       'lineColor': '#d8a0df','textColor': '#bbbbbb','titleColor': '#b8d7a3','nodeBorder': '#b8d7a3','clusterBkg': '#202020','clusterBorder': '#4dba85','edgeLabelBackground': '#181818','signalColor': '#d8a0df','signalTextColor': '#bbbbbb'}}}%%
+classDiagram
+    class Vehicle {
+		&lt;&lt;abstract>>
+        +string Brand
+        +string Model
+        +Alert() void
+    }
+    class Bicycle {
+		        +Alert() void
+		}
+		    class Car {
+		        +Alert() void
+		}
+    Vehicle <|-- Bicycle
+    Vehicle <|-- Car
+
+	</pre>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<section>
+					<h2>Abstraction II</h2>
+
+					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
+
+interface IDriveable
+{
+    void Drive();
+}
+
+abstract Vehicle(string brand, string model) : IDriveable
+{
+    public void Drive()
+    {
+        throw new NotImplementedException();
+    }
+}
+
+class Bicycle(string brand, string model) : Vehicle(brand, model)
+{
+    public void Drive()
+    {
+        Console.WriteLine("riding the bike");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        IDriveable vehicle = new Bicycle("Specialized", "Diverge");
+        vehicle.Drive(); // Calls the Bicycle implementation
+    }
+}
+					</code></pre>
+					</section>
+					<section class="procedural-slide">
+						<h2>Abstraction II</h2>
+						<div style="display: flex; justify-content: center;">
+	<pre class="mermaid">
+%%{init: {'theme': 'base','themeVariables': {'background': '#181818',   'mainBkg': '#181818','primaryColor': '#2a2a2a',    'primaryTextColor': '#bbbbbb','primaryBorderColor': '#b8d7a3','secondaryColor': '#222222','secondaryTextColor': '#bbbbbb','secondaryBorderColor': '#b8d7a3','tertiaryColor': '#303030',
+'tertiaryTextColor': '#bbbbbb','tertiaryBorderColor': '#4dba85',       'lineColor': '#d8a0df','textColor': '#bbbbbb','titleColor': '#b8d7a3','nodeBorder': '#b8d7a3','clusterBkg': '#202020','clusterBorder': '#4dba85','edgeLabelBackground': '#181818','signalColor': '#d8a0df','signalTextColor': '#bbbbbb'}}}%%
+classDiagram
+    class IDriveable {
+		&lt;&lt;interface>>
+        +Drive() void
+    }
+    class Vehicle {
+		&lt;&lt;abstract>>
+        +string Brand
+        +string Model
+        +Alert() void
+    }
+    class Bicycle {
+		        +Drive() void
+		}
+		    class Car {
+		        +Drive() void
+		}
+    IDriveable <|-- Vehicle
+    Vehicle <|-- Bicycle
+    Vehicle <|-- Car
+
+	</pre>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<h2>Exercise</h2>
+
+					<p>Git clone <a href="https://github.com/netwatwezoeken/lekkerland">https://github.com/netwatwezoeken/lekkerland</a></p>
+
+					<p>Open the folder inheritance and start at README.md</p>
+
+				</section>
+
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="dist/plugin/notes.js"></script>
+		<script src="dist/plugin/markdown.js"></script>
+		<script src="dist/plugin/highlight.js"></script>
+		<!-- asciinema-player v3.18.0, Apache-2.0; see assets/asciinema-player/LICENSE -->
+		<script src="assets/asciinema-player/asciinema-player.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/loadcontent/plugin.js"></script>
+
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.12.3/plugin/mermaid/mermaid.js"></script>
+		<script>
+			let gildedRosePlayer;
+
+			function syncGildedRosePlayer(slide) {
+				if (slide?.id === 'gilded-rose-demo') {
+					if (!gildedRosePlayer) {
+						gildedRosePlayer = AsciinemaPlayer.create(
+							'assets/gilded-rose.cast',
+							document.getElementById('gilded-rose-player'),
+							{ cols: 165, rows: 40, fit: 'both', controls: true }
+						);
+					}
+					gildedRosePlayer.play();
+				} else {
+					gildedRosePlayer?.pause();
+				}
+			}
+
+			Reveal.on('ready', event => syncGildedRosePlayer(event.currentSlide));
+			Reveal.on('slidechanged', event => syncGildedRosePlayer(event.currentSlide));
+
+			function prepareArchitectureMorph(slide) {
+				const svg = slide?.querySelector('.architecture-morph');
+				if (!svg) return;
+
+				svg.pauseAnimations();
+				svg.setCurrentTime(0);
+			}
+
+			function startArchitectureMorph(slide) {
+				const svg = slide?.querySelector('.architecture-morph');
+				if (!svg) return;
+
+				svg.unpauseAnimations();
+				svg.setCurrentTime(0);
+				svg.querySelectorAll('animate').forEach(animation => animation.beginElement());
+			}
+
+			Reveal.on('ready', event => prepareArchitectureMorph(event.currentSlide));
+			Reveal.on('slidechanged', event => prepareArchitectureMorph(event.currentSlide));
+			Reveal.on('fragmentshown', event => {
+				if (event.fragment.classList.contains('architecture-morph-trigger')) {
+					startArchitectureMorph(event.fragment.closest('section'));
+				}
+			});
+
+			// More info about initialization & config:
+			// - https://revealjs.com/initialization/
+			// - https://revealjs.com/config/
+			Reveal.initialize({
+				hash: true,
+
+				// Learn about plugins: https://revealjs.com/plugins/
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealLoadContent, RevealMermaid],
+				mermaid: {  },
+			});
+		</script>
+	</body>
+</html>
