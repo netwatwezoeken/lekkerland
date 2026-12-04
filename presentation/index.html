@@ -762,6 +762,139 @@ classDiagram
 
 				</section>
 
+
+				<section>
+					<section>
+						<h1><span class="nwwz-green-dark">SOLID</span></h1>
+						<p>Five principles for designing software that is easier to change.</p>
+						<ul style="display: inline-block; text-align: left; font-size: 0.85em;">
+							<li><span class="nwwz-green-dark">S</span> — Single Responsibility</li>
+							<li><span class="nwwz-green-dark">O</span> — Open / Closed</li>
+							<li><span class="nwwz-green-dark">L</span> — Liskov Substitution</li>
+							<li><span class="nwwz-green-dark">I</span> — Interface Segregation</li>
+							<li><span class="nwwz-green-dark">D</span> — Dependency Inversion</li>
+						</ul>
+						<p style="font-size: 0.7em;">Use them as design guidance, not as a checklist.</p>
+					</section>
+
+					<section>
+						<h2>Recommended reading</h2>
+						<div style="display: flex; justify-content: center; align-items: flex-start; gap: 2em; margin-top: 0.5em;">
+							<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
+								<img src="https://m.media-amazon.com/images/I/71stxGw9JgL._SY425_AIweblab1392912,T1_.jpg" alt="Cover of Clean Architecture by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
+								<span>Clean Architecture<br /><small>Robert C. Martin</small></span>
+							</a>
+							<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780136083252" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
+								<img src="https://m.media-amazon.com/images/I/41nUxzDHD-L._SY445_SX342_ML2_AIweblab1392912,T1_.jpg" alt="Cover of Clean Code by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
+								<span>Clean Code<br /><small>Robert C. Martin</small></span>
+							</a>
+						</div>
+					</section>
+				</section>
+
+				<section>
+					<h1><span class="nwwz-green-dark">S</span> — Single Responsibility</h1>
+					<p>A type should have one reason to change.</p>
+					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+class Invoice(decimal total)
+{
+    public decimal Total { get; } = total;
+}
+
+class InvoiceRepository
+{
+    public void Save(Invoice invoice) { /* persist it */ }
+}
+
+class InvoiceEmailer
+{
+    public void Send(Invoice invoice) { /* email it */ }
+}
+					</code></pre>
+				</section>
+
+				<section>
+					<h1><span class="nwwz-green-dark">O</span> — Open / Closed</h1>
+					<p>Extend behavior without rewriting stable code.</p>
+					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+interface IDiscountPolicy
+{
+    decimal Apply(decimal price);
+}
+
+class TenPercentDiscount : IDiscountPolicy
+{
+    public decimal Apply(decimal price) =&gt; price * 0.9m;
+}
+
+decimal Checkout(decimal price, IDiscountPolicy policy) =&gt;
+    policy.Apply(price);
+					</code></pre>
+				</section>
+
+				<section>
+					<h1><span class="nwwz-green-dark">L</span> — Liskov Substitution</h1>
+					<p>Subtypes should honor the expectations of their base type.</p>
+					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+abstract class Bird
+{
+    public abstract void Move();
+}
+
+class Sparrow : Bird
+{
+    public override void Move() =&gt; Fly();
+}
+
+class Penguin : Bird
+{
+    public override void Move() =&gt; Swim();
+}
+					</code></pre>
+					<p class="nwwz-blue" style="font-size: 0.75em;">Don’t make a subtype throw for a behavior its base promises.</p>
+				</section>
+
+				<section>
+					<h1><span class="nwwz-green-dark">I</span> — Interface Segregation</h1>
+					<p>Prefer focused interfaces over one interface clients don’t fully use.</p>
+					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+interface IPrinter { void Print(string document); }
+interface IScanner { void Scan(string document); }
+
+class BasicPrinter : IPrinter
+{
+    public void Print(string document) { /* print it */ }
+}
+
+class OfficeDevice : IPrinter, IScanner
+{
+    public void Print(string document) { /* print it */ }
+    public void Scan(string document) { /* scan it */ }
+}
+					</code></pre>
+				</section>
+
+				<section>
+					<h1><span class="nwwz-green-dark">D</span> — Dependency Inversion</h1>
+					<p>High-level policy depends on abstractions, not concrete details.</p>
+					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+interface IMessageSender
+{
+    void Send(string message);
+}
+
+class OrderService(IMessageSender sender)
+{
+    public void PlaceOrder()
+    {
+        // Save order, then notify through the abstraction
+        sender.Send("Order placed");
+    }
+}
+					</code></pre>
+				</section>
+
+
 			</div>
 		</div>
 
