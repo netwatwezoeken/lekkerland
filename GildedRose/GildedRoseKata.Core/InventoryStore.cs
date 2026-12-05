@@ -66,12 +66,7 @@ public sealed class InventoryStore
     public void Save(DateOnly day, IEnumerable<InventoryItem> items)
     {
         var snapshot = items.ToList();
-        foreach (var item in snapshot)
-        {
-            if (string.IsNullOrWhiteSpace(item.Name)) throw new ArgumentException("Every item needs a name.", nameof(items));
-            if (item.Quality < 0 || item.Quality > (item.Name == "Sulfuras, Hand of Ragnaros" ? 80 : 50))
-                throw new ArgumentException("Quality must be between 0 and 50 (or 80 for Sulfuras).", nameof(items));
-        }
+        ValidateItems(snapshot);
 
         using var connection = Open();
         using var transaction = connection.BeginTransaction();
@@ -82,19 +77,27 @@ public sealed class InventoryStore
         command.ExecuteNonQuery();
         command.CommandText = "DELETE FROM inventory WHERE day = $day";
         command.ExecuteNonQuery();
-        command.CommandText = "INSERT INTO inventory(day, position, name, sell_in, quality) VALUES ($day, $position, $name, $sellIn, $quality)";
-        command.Parameters.Add("$position", SqliteType.Integer);
-        command.Parameters.Add("$name", SqliteType.Text);
-        command.Parameters.Add("$sellIn", SqliteType.Integer);
-        command.Parameters.Add("$quality", SqliteType.Integer);
-        for (int i = 0; i < snapshot.Count; i++)
+        InsertItems(connection, transaction, day, snapshot);
+        transaction.Commit();
+    }
+
+    public void Reset(DateOnly day, IEnumerable<InventoryItem> items)
+    {
+        var snapshot = items.ToList();
+        ValidateItems(snapshot);
+
+        using var connection = Open();
+        using var transaction = connection.BeginTransaction();
+        using (var command = connection.CreateCommand())
         {
-            command.Parameters["$position"].Value = i;
-            command.Parameters["$name"].Value = snapshot[i].Name;
-            command.Parameters["$sellIn"].Value = snapshot[i].SellIn;
-            command.Parameters["$quality"].Value = snapshot[i].Quality;
+            command.Transaction = transaction;
+            command.CommandText = "DELETE FROM days";
+            command.ExecuteNonQuery();
+            command.CommandText = "INSERT INTO days(day) VALUES ($day)";
+            command.Parameters.AddWithValue("$day", Key(day));
             command.ExecuteNonQuery();
         }
+        InsertItems(connection, transaction, day, snapshot);
         transaction.Commit();
     }
 
@@ -118,6 +121,36 @@ public sealed class InventoryStore
         pragma.CommandText = "PRAGMA foreign_keys = ON";
         pragma.ExecuteNonQuery();
         return connection;
+    }
+
+    private static void ValidateItems(IEnumerable<InventoryItem> items)
+    {
+        foreach (var item in items)
+        {
+            if (string.IsNullOrWhiteSpace(item.Name)) throw new ArgumentException("Every item needs a name.", nameof(items));
+            if (item.Quality < 0 || item.Quality > (item.Name == "Sulfuras, Hand of Ragnaros" ? 80 : 50))
+                throw new ArgumentException("Quality must be between 0 and 50 (or 80 for Sulfuras).", nameof(items));
+        }
+    }
+
+    private static void InsertItems(SqliteConnection connection, SqliteTransaction transaction, DateOnly day, IReadOnlyList<InventoryItem> items)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "INSERT INTO inventory(day, position, name, sell_in, quality) VALUES ($day, $position, $name, $sellIn, $quality)";
+        command.Parameters.AddWithValue("$day", Key(day));
+        command.Parameters.Add("$position", SqliteType.Integer);
+        command.Parameters.Add("$name", SqliteType.Text);
+        command.Parameters.Add("$sellIn", SqliteType.Integer);
+        command.Parameters.Add("$quality", SqliteType.Integer);
+        for (int i = 0; i < items.Count; i++)
+        {
+            command.Parameters["$position"].Value = i;
+            command.Parameters["$name"].Value = items[i].Name;
+            command.Parameters["$sellIn"].Value = items[i].SellIn;
+            command.Parameters["$quality"].Value = items[i].Quality;
+            command.ExecuteNonQuery();
+        }
     }
 
     private static string Key(DateOnly day) => day.ToString("yyyy-MM-dd");

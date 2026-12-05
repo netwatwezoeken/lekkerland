@@ -35,6 +35,7 @@ public sealed class InventoryForm : Form
         top.Controls.Add(Button("Advance day", AdvanceDay));
         top.Controls.Add(Button("Add item", AddItem));
         top.Controls.Add(Button("Remove selected", RemoveSelected));
+        top.Controls.Add(Button("Reset", Reset));
 
         _grid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Item name", DataPropertyName = nameof(EditableItem.Name), AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill, MinimumWidth = 240 });
         _grid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Sell in (days)", DataPropertyName = nameof(EditableItem.SellIn), Width = 125 });
@@ -129,6 +130,27 @@ public sealed class InventoryForm : Form
         {
             _items.Remove(item);
             MarkDirty();
+        }
+    }
+
+    private void Reset(object? sender, EventArgs e)
+    {
+        if (!ConfirmDiscard()) return;
+        if (MessageBox.Show(this,
+                "Reset the database and replace all saved days with the initial inventory?", "Reset inventory",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            return;
+
+        try
+        {
+            _store.Reset(SelectedDay, InitialInventory.Create());
+            _dirty = false;
+            LoadSelectedDay();
+            _status.Text = $"Database reset — {_items.Count} initial items on {SelectedDay:yyyy-MM-dd}.";
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            ShowError(ex.Message);
         }
     }
 

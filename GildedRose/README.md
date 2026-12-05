@@ -8,11 +8,11 @@ Windows Forms application for tracking Gilded Rose inventory, with an independen
                   +----------------------+
                   |      WinForms        |
                   +----------------------+
-                    |                  |
-       inventory    |                  | read/write
-         logic      v                  v  snapshots
+                    |                  
+                    |                  
+                    v                  
             +------------+       +----------------+
-            |    Core    |       |   SQLite DB    |
+            |    Core    | ----> |   SQLite DB    |
             | GildedRose |       |  inventory.db  |
             +------------+       +----------------+
 ```
