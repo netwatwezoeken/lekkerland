@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/SolutionFolder/">
+    <File Path="GildedRoseRequirements.md" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="GildedRoseKata.Core/GildedRoseKata.Core.csproj" />
   <Project Path="GildedRoseKata.Tests/GildedRoseKata.Tests.csproj" />
   <Project Path="GildedRoseKata.WinForms/GildedRoseKata.WinForms.csproj" />

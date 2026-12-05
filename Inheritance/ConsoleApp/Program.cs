@@ -1,7 +1,8 @@
 ﻿using ConsoleApp;
 
-Vehicle myCar = new Car("Peugeot", "205");
+Vehicle myCar = new Peugeot205();
+Vehicle myBike = new Bicycle("Jan Janssen", "Paris Nice");
 
-myCar.Alert();
+myCar.WarnOthers();
 
-Console.WriteLine(myCar.Brand + " " + myCar.ModelName);
+myBike.WarnOthers();
