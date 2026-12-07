@@ -586,24 +586,28 @@ classDiagram
 					<h2>Polymorphism</h2>
 
 					<pre data-id="code-animation"><code class="hljs csharp" data-trim data-line-numbers>
-class Vehicle(string brand, string model)
-{
+class Vehicle(string brand, string model) {
     public virtual void Alert()
     {
         Console.WriteLine("....");
     }
 }
 
-class Bicycle(string brand, string model) : Vehicle(brand, model)
-{
+class Car(string brand, string model) : Vehicle(brand, model) {
     public override void Alert()
     {
         Console.WriteLine("tuut tuut");
     }
 }
 
-class Program
-{
+class Bicycle(string brand, string model) : Vehicle(brand, model) {
+    public override void Alert()
+    {
+        Console.WriteLine("tring tring");
+    }
+}
+
+class Program {
     static void Main()
     {
         Vehicle vehicle = new Bicycle("Specialized", "Diverge");
@@ -652,7 +656,7 @@ class Bicycle(string brand, string model) : Vehicle(brand, model)
 {
     public override void Alert()
     {
-        Console.WriteLine("tuut tuut");
+        Console.WriteLine("tring tring");
     }
 }
 
@@ -768,7 +772,7 @@ classDiagram
 
 					<p>Git clone <a href="https://github.com/netwatwezoeken/lekkerland">https://github.com/netwatwezoeken/lekkerland</a></p>
 
-					<p>Open the folder <span class="nwwz-blue">inheritance</span> and start at <span class="nwwz-blue">README.md</span></p>
+					<p>Open the folder <span class="nwwz-blue">oop</span> and start at <span class="nwwz-blue">README.md</span></p>
 
 					<div style="display: flex; justify-content: center; align-items: center; gap: 2em; margin: 0.5em auto 0; max-width: 900px;">
 						<figure style="width: 54%; margin: 0;">
@@ -783,9 +787,7 @@ classDiagram
 
 				</section>
 
-
 				<section>
-					<section>
 						<h1><span class="nwwz-green-dark">SOLID</span></h1>
 							<h3><span class="nwwz-green-dark">S</span> — Single Responsibility</h3>
 							<h3><span class="nwwz-green-dark">O</span> — Open / Closed</h3>
@@ -793,27 +795,30 @@ classDiagram
 							<h3><span class="nwwz-green-dark">I</span> — Interface Segregation</h3>
 							<h3><span class="nwwz-green-dark">D</span> — Dependency Inversion</h3>
 						<h3 class="fragment nwwz-purple" >Use them as design guidance, not as a checklist.</h3>
-					</section>
-
-					<section>
-						<h2>Recommended reading</h2>
-						<div style="display: flex; justify-content: center; align-items: flex-start; gap: 2em; margin-top: 0.5em;">
-							<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
-								<img src="https://m.media-amazon.com/images/I/71stxGw9JgL._SY425_AIweblab1392912,T1_.jpg" alt="Cover of Clean Architecture by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
-								<span>Clean Architecture<br /><small>Robert C. Martin</small></span>
-							</a>
-							<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780136083252" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
-								<img src="https://m.media-amazon.com/images/I/41nUxzDHD-L._SY445_SX342_ML2_AIweblab1392912,T1_.jpg" alt="Cover of Clean Code by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
-								<span>Clean Code<br /><small>Robert C. Martin</small></span>
-							</a>
-						</div>
-					</section>
 				</section>
 
 				<section>
-					<h1><span class="nwwz-green-dark">S</span> — Single Responsibility</h1>
-					<p>A type should have one reason to change.</p>
-					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+					<section>
+						<h1><span class="nwwz-green-dark">S</span> — Single Responsibility</h1>
+						<br />
+						<h4>A type should have one reason to change.</h4>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">S</span> — Single Responsibility</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+class Invoice(decimal total)
+{
+    public decimal Total { get; } = total;
+
+    public void Save() { /* persist it */ }
+
+    public void Send() { /* email it */ }
+}
+					</code></pre>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">S</span> — Single Responsibility</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
 class Invoice(decimal total)
 {
     public decimal Total { get; } = total;
@@ -829,31 +834,92 @@ class InvoiceEmailer
     public void Send(Invoice invoice) { /* email it */ }
 }
 					</code></pre>
+					</section>
 				</section>
 
 				<section>
-					<h1><span class="nwwz-green-dark">O</span> — Open / Closed</h1>
-					<p>Extend behavior without rewriting stable code.</p>
-					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
-interface IDiscountPolicy
+					<section>
+						<h1><span class="nwwz-green-dark">O</span> — Open / Closed</h1>
+						<br />
+						<h4>Open for extension, closed for modification.</h4>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">O</span> — Open / Closed</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+class PaymentProcessor
 {
-    decimal Apply(decimal price);
+    public void ProcessPayment(string paymentMethod)
+    {
+        if (paymentMethod == "CreditCard")
+            Console.WriteLine("Processing credit card payment...");
+        else if (paymentMethod == "PayPal")
+            Console.WriteLine("Processing PayPal payment...");
+        else if (paymentMethod == "Bitcoin")
+            Console.WriteLine("Processing Bitcoin payment...");
+        else
+            throw new ArgumentException("Invalid payment method.");
+    }
+}
+						</code></pre>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">O</span> — Open / Closed</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+interface IPaymentMethod
+{
+    void ProcessPayment();
 }
 
-class TenPercentDiscount : IDiscountPolicy
+class CreditCardPayment : IPaymentMethod
 {
-    public decimal Apply(decimal price) =&gt; price * 0.9m;
+    public void ProcessPayment() =&gt; Console.WriteLine("Processing credit card payment...");
 }
 
-decimal Checkout(decimal price, IDiscountPolicy policy) =&gt;
-    policy.Apply(price);
+class PayPalPayment : IPaymentMethod
+{
+    public void ProcessPayment() =&gt; Console.WriteLine("Processing PayPal payment...");
+}
+
+class PaymentProcessor
+{
+    public void ProcessPayment(IPaymentMethod paymentMethod) =&gt;
+        paymentMethod.ProcessPayment();
+}
+						</code></pre>
+					</section>
+				</section>
+
+				<section>
+					<section>
+						<h1><span class="nwwz-green-dark">L</span> — Liskov Substitution</h1>
+						<br />
+						<h4>Subtypes should honor the expectations of their base type.</h4>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">L</span> — Liskov Substitution</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+abstract class Bird
+{
+    public abstract void Fly();
+}
+
+class Sparrow : Bird
+{
+    public override void Fly() { ... };
+}
+
+class Penguin : Bird
+{
+    public override void Fly()
+	{
+		throw new NotImplementedException();
+	}
+}
 					</code></pre>
-				</section>
-
-				<section>
-					<h1><span class="nwwz-green-dark">L</span> — Liskov Substitution</h1>
-					<p>Subtypes should honor the expectations of their base type.</p>
-					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">L</span> — Liskov Substitution</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
 abstract class Bird
 {
     public abstract void Move();
@@ -869,13 +935,37 @@ class Penguin : Bird
     public override void Move() =&gt; Swim();
 }
 					</code></pre>
-					<p class="nwwz-blue" style="font-size: 0.75em;">Don’t make a subtype throw for a behavior its base promises.</p>
+					</section>
 				</section>
 
 				<section>
-					<h1><span class="nwwz-green-dark">I</span> — Interface Segregation</h1>
-					<p>Prefer focused interfaces over one interface clients don’t fully use.</p>
-					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+					<section>
+						<h1><span class="nwwz-green-dark">I</span> — Interface Segregation</h1>
+						<br />
+						<h4>Clients shouldn’t depend on methods they don’t use.</h4>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">I</span> — Interface Segregation</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+interface IMachine
+{
+    void Print(string document);
+    void Scan(string document);
+}
+
+class BasicPrinter : IMachine
+{
+    public void Print(string document) { /* print it */ }
+    public void Scan(string document)
+    {
+        throw new NotImplementedException();
+    }
+}
+						</code></pre>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">I</span> — Interface Segregation</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
 interface IPrinter { void Print(string document); }
 interface IScanner { void Scan(string document); }
 
@@ -889,27 +979,69 @@ class OfficeDevice : IPrinter, IScanner
     public void Print(string document) { /* print it */ }
     public void Scan(string document) { /* scan it */ }
 }
-					</code></pre>
+						</code></pre>
+					</section>
 				</section>
 
 				<section>
-					<h1><span class="nwwz-green-dark">D</span> — Dependency Inversion</h1>
-					<p>High-level policy depends on abstractions, not concrete details.</p>
-					<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+					<section>
+						<h1><span class="nwwz-green-dark">D</span> — Dependency Inversion</h1>
+						<br />
+						<h4>High-level policy should depend on abstractions, not concrete details.</h4>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">D</span> — Dependency Inversion</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
+class OrderService
+{
+    private readonly SmtpMessageSender _sender = new();
+
+    public void PlaceOrder()
+    {
+        // OrderService is coupled to this delivery detail
+        _sender.Send("Order placed");
+    }
+}
+
+class SmtpMessageSender
+{
+    public void Send(string message) { /* send email */ }
+}
+						</code></pre>
+					</section>
+					<section>
+						<h1><span class="nwwz-green-dark">D</span> — Dependency Inversion</h1>
+						<pre style="font-size: 0.72em; width: 85%; margin: 0 auto;"><code class="hljs csharp" data-trim>
 interface IMessageSender
 {
     void Send(string message);
 }
 
+class SmtpMessageSender : IMessageSender
+{
+    public void Send(string message) { /* send email */ }
+}
+
 class OrderService(IMessageSender sender)
 {
-    public void PlaceOrder()
-    {
-        // Save order, then notify through the abstraction
-        sender.Send("Order placed");
-    }
+    public void PlaceOrder() =&gt; sender.Send("Order placed");
 }
-					</code></pre>
+						</code></pre>
+					</section>
+				</section>
+
+				<section>
+					<h2>Recommended reading</h2>
+					<div style="display: flex; justify-content: center; align-items: flex-start; gap: 2em; margin-top: 0.5em;">
+						<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
+							<img src="https://m.media-amazon.com/images/I/71stxGw9JgL._SY425_AIweblab1392912,T1_.jpg" alt="Cover of Clean Architecture by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
+							<span>Clean Architecture<br /><small>Robert C. Martin</small></span>
+						</a>
+						<a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780136083252" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; width: 35%;">
+							<img src="https://m.media-amazon.com/images/I/41nUxzDHD-L._SY445_SX342_ML2_AIweblab1392912,T1_.jpg" alt="Cover of Clean Code by Robert C. Martin" style="height: 48vh; max-height: 480px; max-width: 100%; object-fit: contain; margin: 0 auto 0.3em;" />
+							<span>Clean Code<br /><small>Robert C. Martin</small></span>
+						</a>
+					</div>
 				</section>
 
 				<section>
@@ -975,9 +1107,17 @@ public void Add_returns_the_sum_of_two_numbers()
 							</div>
 						</div>
 					</section>
+					<section>
+						<h1>Bonus</h1>
+
+						<a href="https://kata-log.rocks/ohce-kata">https://kata-log.rocks/ohce-kata</a>
+						<p>Hint: read about ITimeProvider</p>
+					</section>
 				</section>
 
 				<section>
+
+					<section>
 					<h1>The Gilded Rose</h1>
 					<div style="display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1em auto; max-width: 1000px;">
 						<svg viewBox="0 0 180 220" role="img" aria-label="A rose emblem for the Gilded Rose inn" style="width: 180px; flex: 0 0 180px;">
@@ -996,7 +1136,7 @@ public void Add_returns_the_sum_of_two_numbers()
 					<aside class="notes">
 						<p>You have inherited a small piece of important, fragile business logic. The names and rules are intentionally quirky—that is the kata’s domain, not a mistake to “clean up.”</p>
 					</aside>
-				</section>
+					</section>
 
 				<section>
 					<h1>Your mission</h1>
@@ -1022,7 +1162,15 @@ public void Add_returns_the_sum_of_two_numbers()
 						<p>Work on the rules in the updater—not the inventory UI or persistence. Start with a failing test for the new behavior, then refactor in small steps while keeping the existing examples green.</p>
 					</aside>
 				</section>
+				</section>
 
+				<section>
+					<h1>Revisit learning goals</h1>
+						<h2 class="nwwz-purple">OOP basics and SOLID</h2>
+						<h2 class="nwwz-blue">Unit testing</h2>
+						<h2 class="nwwz-green-dark">Software design</h2>
+					<h2 class="fragment nwwz-green-ligth">One thing you’ll do differently this afternoon?</h2>
+				</section>
 
 			</div>
 		</div>
