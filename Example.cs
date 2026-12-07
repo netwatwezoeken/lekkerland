@@ -1,13 +1,29 @@
-abstract class Vehicle(string brand, string model)
+interface IDriveable
 {
-    public abstract void Alert();
+    void Drive();
+}
+
+public class Horse() : IDriveable
+{
+    public void Drive()
+    {
+        Console.WriteLine("riding the horse");
+    }
+}
+
+abstract class Vehicle(string brand, string model) : IDriveable
+{
+    public virtual void Drive()
+    {
+        throw new NotImplementedException();
+    }
 }
  
 class Bicycle(string brand, string model) : Vehicle(brand, model)
 {
-    public override void Alert()
+    public override void Drive()
     {
-        Console.WriteLine("tuut tuut");
+        Console.WriteLine("riding the bike");
     }
 }
  
@@ -15,7 +31,7 @@ class Program
 {
     static void Main()
     {
-        Vehicle vehicle = new Bicycle("Specialized", "Diverge");
-        vehicle.Alert(); // Calls the Bicycle implementation
+        IDriveable thing = new Horse();
+        thing.Drive(); // Calls the Bicycle implementation
     }
 }
